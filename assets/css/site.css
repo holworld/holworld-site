@@ -690,3 +690,10 @@ html.zoom-open,html.zoom-open body{overflow:hidden}
 .zoom__hint{color:#B8C2B9}
 .zoom__close{position:absolute;top:8px;right:max(12px,env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#F1EFE8;cursor:pointer;z-index:2}
 @media (prefers-reduced-motion:reduce){.zoom-btn{transition:none}}
+
+/* ---------- sold: the gallery red dot ---------- */
+.sold-tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.02em;color:var(--ink,#1B1918)}
+.sold-dot{width:10px;height:10px;border-radius:50%;background:#C4161C;box-shadow:0 0 0 1px rgba(0,0,0,.08),inset 0 -1px 1px rgba(0,0,0,.15);flex:none}
+.sold-tag--lg{font-size:14px;margin-top:4px}
+.sold-tag--lg .sold-dot{width:12px;height:12px}
+.on-wall .sold-tag,.sec--wall .sold-tag,.sec--deep .sold-tag{color:inherit}
