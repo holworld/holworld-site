@@ -579,14 +579,6 @@
     var link = img.closest("a");
     var host = img.closest(".mat, .mat--chalk, .mat--wall") || img.closest(".slot-wrap") || img.parentNode;
     host.classList.add("zoom-host");
-    /* sold works carry the gallery red dot on the frame itself, wherever they are shown */
-    var holder = img.closest("a.work-card, figure");
-    var sold = (holder && holder.querySelector(".sold-tag")) || (img.closest(".wall-stage") && document.querySelector(".sold-tag--lg"));
-    if (sold && !host.querySelector(".sold-sticker")) {
-      var dot = document.createElement("span");
-      dot.className = "sold-sticker"; dot.setAttribute("role", "img"); dot.setAttribute("aria-label", "Sold"); dot.title = "Sold";
-      host.appendChild(dot);
-    }
     if (!link) {
       img.classList.add("is-zoomable");
       img.setAttribute("tabindex", "0"); img.setAttribute("role", "button");
