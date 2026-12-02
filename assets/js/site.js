@@ -593,3 +593,64 @@
     host.appendChild(b);
   });
 })();
+
+/* ---------------- hanging rows ----------------
+   Works in a grid are hung the way a gallery hangs a wall: each row shares one picture
+   height, the gaps between frames are all the same, and a full row runs flush from the
+   left margin to the right. Widths come from each picture's proportions (--r). */
+(function () {
+  "use strict";
+  var grids = Array.prototype.slice.call(document.querySelectorAll(".grid:not(.pc-strip)"));
+  grids = grids.filter(function (g) { return g.querySelector(":scope > .work-card .slot-img, :scope > .art .slot-img"); });
+  if (!grids.length || !window.ResizeObserver) return;
+  function px(v) { return parseFloat(v) || 0; }
+  function ratio(item) {
+    var w = item.querySelector(".slot-wrap"), r = w ? px(w.style.getPropertyValue("--r")) : 0;
+    if (!r) { var im = item.querySelector(".slot-img"); if (im) r = (im.naturalWidth / im.naturalHeight) || (px(im.getAttribute("width")) / px(im.getAttribute("height"))); }
+    return r > 0 && isFinite(r) ? r : 1;
+  }
+  function chrome(item) {
+    var im = item.querySelector(".slot-img"); if (!im) return 0;
+    var cs = getComputedStyle(im);
+    var inner = im.getBoundingClientRect().width - px(cs.paddingLeft) - px(cs.paddingRight) - px(cs.borderLeftWidth) - px(cs.borderRightWidth);
+    return item.getBoundingClientRect().width - inner;
+  }
+  function lay(g) {
+    var W = g.clientWidth - 1; if (W < 50) return;
+    var cs = getComputedStyle(g), gap = px(cs.columnGap) || 24;
+    var H = px(cs.getPropertyValue("--row-h")) || px(cs.getPropertyValue("--hang")) || 240;
+    var items = Array.prototype.slice.call(g.children).filter(function (c) { return !c.hidden && c.offsetParent !== null; });
+    if (!items.length) return;
+    // measure each frame's own border and mat at a trial width
+    items.forEach(function (it) { it.style.width = "300px"; });
+    var info = items.map(function (it) { return { el: it, r: ratio(it), c: chrome(it) }; });
+    function fit(row) { var R = 0, C = 0; row.forEach(function (x) { R += x.r; C += x.c; }); return (W - gap * (row.length - 1) - C) / R; }
+    // choose where each row breaks so every row sits as close as it can to the target height
+    var n = info.length, best = [0], from = [0];
+    function width(row, h) { var t = gap * (row.length - 1); row.forEach(function (x) { t += x.r * h + x.c; }); return t; }
+    for (var j = 1; j <= n; j++) {
+      best[j] = Infinity;
+      for (var i = j - 1; i >= 0 && j - i <= 12; i--) {
+        var row = info.slice(i, j), h = fit(row), cost, last = j === n, cap = i === 0 ? H * 1.3 : H * 1.12;
+        if (h <= 0) break;
+        if (last && h > cap) cost = 0.3 * (1 - width(row, Math.min(H, cap)) / W);
+        else if (h > H * 1.6 || h < H * 0.45) cost = 50;
+        else cost = Math.pow(Math.log(h / H), 2);
+        if (best[i] + cost < best[j]) { best[j] = best[i] + cost; from[j] = i; }
+      }
+    }
+    var rows = [], k = n;
+    while (k > 0) { var a = from[k], r = info.slice(a, k), hh = fit(r);
+      rows.unshift({ items: r, h: (k === n && hh > (a === 0 ? H * 1.3 : H * 1.12)) ? Math.min(H, a === 0 ? H * 1.3 : H) : hh }); k = a; }
+    rows.forEach(function (rw) { rw.items.forEach(function (x) { x.el.style.width = (x.r * rw.h + x.c).toFixed(2) + "px"; }); });
+  }
+  grids.forEach(function (g) {
+    g.classList.add("jg");
+    var last = 0, q = 0;
+    function go() { cancelAnimationFrame(q); q = requestAnimationFrame(function () { lay(g); last = g.clientWidth; }); }
+    lay(g); last = g.clientWidth;
+    new ResizeObserver(function () { if (g.clientWidth !== last) go(); }).observe(g);
+    new MutationObserver(go).observe(g, { attributes: true, subtree: true, attributeFilter: ["hidden"] });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { grids.forEach(lay); });
+})();
