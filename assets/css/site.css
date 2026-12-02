@@ -722,3 +722,7 @@ figure.art>a>.slot-wrap>.slot-img{padding:clamp(14px,2vw,24px);background:#f7f5e
 @media (max-width:640px){.grid-4,.coll-group .grid-4{--row-h:150px}.grid-3{--row-h:240px}.grid-pc,.coll-group .grid-pc{--row-h:120px}}
 .ig{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .ig__i{flex:none}
+.home-hero{gap:56px clamp(48px,7vw,104px)}
+.home-hero__art{flex:0 1 400px;max-width:420px}
+.home-hero__art .label a,.artist-hero .label a{color:var(--brass-lite)}
+@media (max-width:900px){.home-hero__art{max-width:380px}}
