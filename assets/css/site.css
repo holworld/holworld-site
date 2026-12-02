@@ -663,3 +663,30 @@ select.f-in{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right
 .lin__pic:has(.plate){padding:0}.lin__pic .plate{height:100%;aspect-ratio:auto}
 /* with six items the main nav fits on smaller laptops too */
 @media (min-width:980px) and (max-width:1100px){.nav{display:flex;gap:14px 22px}.menu-btn{display:none}}
+
+/* ---------- artworks: a gentle lift on hover, and the full-screen zoom viewer ---------- */
+.zoom-host{position:relative}
+.is-zoomable{cursor:zoom-in}
+.mat,.mat--wall,.art .slot-wrap{transition:transform .5s var(--ease)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.work-card:hover .mat--chalk{transform:translateY(-4px) scale(1.035)}
+.wall-stage .mat:hover,.artist-hero .mat:hover,.hero-art .mat:hover{transform:scale(1.025)}
+.art:hover .mat--wall,.art:hover .mat--chalk,a:hover>.mat--wall,a:hover>.mat--chalk{transform:scale(1.035)}
+.art>a:hover>.slot-wrap{transform:scale(1.035)}
+}
+.zoom-btn{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:0;cursor:zoom-in;background:rgba(21,41,31,.82);color:#F1EFE8;opacity:0;transform:scale(.9);transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.zoom-host:hover>.zoom-btn,.zoom-btn:focus-visible,a:hover .zoom-host>.zoom-btn,.work-card:hover .zoom-btn{opacity:1;transform:none}
+.zoom-btn:hover{background:#15291F}
+@media (hover:none){.zoom-btn{opacity:.92;transform:none;width:34px;height:34px;top:8px;right:8px}}
+html.zoom-open,html.zoom-open body{overflow:hidden}
+.zoom{position:fixed;inset:0;z-index:200;background:rgba(12,20,16,.96);color:#F1EFE8;display:flex;flex-direction:column}
+.zoom[hidden]{display:none}
+.zoom__stage{position:relative;flex:1 1 auto;overflow:hidden;touch-action:none;cursor:zoom-in;margin:56px 16px 0}
+.zoom.is-zoomed .zoom__stage{cursor:grab}
+.zoom.is-zoomed .zoom__stage:active{cursor:grabbing}
+.zoom__img{position:absolute;left:50%;top:50%;max-width:none;transform:translate(-50%,-50%);transform-origin:center;user-select:none;-webkit-user-drag:none;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);background:#f7f5ef}
+.zoom__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:14px max(20px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom));font-size:14px}
+.zoom__cap{font-style:italic}
+.zoom__hint{color:#B8C2B9}
+.zoom__close{position:absolute;top:8px;right:max(12px,env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:#F1EFE8;cursor:pointer;z-index:2}
+@media (prefers-reduced-motion:reduce){.zoom-btn{transition:none}}
