@@ -307,14 +307,14 @@
       var bad = $$("[required]", form).filter(function (i) {
         if (i.closest("[hidden]")) return false;
         var v = (i.value || "").trim();
-        return !v || (i.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        return !v || (i.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (i.type === "tel" && v.replace(/\D/g, "").length < 8);
       });
       if (bad.length) {
         bad.forEach(function (b) { b.classList.add("bad"); });
         var p = document.createElement("p");
         p.className = "form-err";
         p.setAttribute("role", "alert");
-        p.textContent = bad[0].type === "email" ? "Please check your email address, so we can write back." : "Please fill in the field marked in red.";
+        p.textContent = bad[0].type === "email" ? "Please check your email address, so we can write back." : bad[0].type === "tel" ? "Please add a phone number we can reach you on." : "Please fill in the field marked in red.";
         var sub = $("[type=submit]", form);
         (sub ? sub.parentNode : form).appendChild(p);
         bad[0].focus();
