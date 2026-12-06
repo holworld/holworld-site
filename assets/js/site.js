@@ -476,9 +476,9 @@
 })();
 
 /* ---------------- artworks: click to view large and zoom ----------------
-   Every artwork image on the site can be opened in a full-screen viewer that loads the
-   full-size .jpg master. Images that already link to their work page keep the link and
-   get a small zoom button; images that link nowhere (the work page itself) open on click.
+   The artwork on a work page can be opened in a full-screen viewer that loads the
+   full-size .jpg master. Only the artwork on its own work page can be zoomed (click it or
+   its zoom button); thumbnails elsewhere just link to that page and carry no zoom.
    Inside the viewer: click or double-tap to zoom in and out, scroll or pinch to zoom,
    drag to move around, Esc or the close button to leave. */
 (function () {
@@ -576,16 +576,15 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   imgs.forEach(function (img) {
-    var link = img.closest("a");
+    // Thumbnails link to their work page and never zoom; only the artwork on its own page does.
+    if (img.closest("a")) return;
     var host = img.closest(".mat, .mat--chalk, .mat--wall") || img.closest(".slot-wrap") || img.parentNode;
     host.classList.add("zoom-host");
-    if (!link) {
-      img.classList.add("is-zoomable");
-      img.setAttribute("tabindex", "0"); img.setAttribute("role", "button");
-      img.setAttribute("aria-label", "View larger: " + (img.alt || "artwork"));
-      img.addEventListener("click", function () { open(img); });
-      img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); } });
-    }
+    img.classList.add("is-zoomable");
+    img.setAttribute("tabindex", "0"); img.setAttribute("role", "button");
+    img.setAttribute("aria-label", "View larger: " + (img.alt || "artwork"));
+    img.addEventListener("click", function () { open(img); });
+    img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); } });
     var b = document.createElement("button");
     b.type = "button"; b.className = "zoom-btn"; b.innerHTML = ICON;
     b.setAttribute("aria-label", "View larger: " + (img.alt || "artwork"));
