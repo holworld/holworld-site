@@ -542,7 +542,7 @@ a.lin__card:hover .lin__name{color:var(--brass)}
 /* artworks shown without a mat get one drawn round the picture itself */
 .unveil .slot-img,.grid>.art>a>.slot-wrap>.slot-img,.side .slot-img,.hero-art>.slot-wrap>.slot-img{padding:clamp(14px,2vw,24px);background:#f7f5ef;border:12px solid #2a1e14;border-image:var(--frame-wood) 1;box-shadow:inset 0 0 0 2px #b8955a,var(--frame-shadow);box-sizing:border-box}
 /* sculpture is never framed; nor are navigation thumbnails or the "see all" tiles */
-.mat:has(img[src*="amarnath-sehgal"]),.mat--chalk:has(img[src*="amarnath-sehgal"]),.mat--chalk:has(img[src*="thota-vaikuntam"]),.mat:has(img[src*="thota-vaikuntam"]),
+.mat:has(img[src*="amarnath-sehgal"]),.mat--chalk:has(img[src*="amarnath-sehgal"]),.mat--chalk:has(img[src*="thota-vaikuntam"]),.mat:has(img[src*="thota-vaikuntam"]),.mat--chalk:has(img[src*="sankho-chaudhuri"]),.mat:has(img[src*="sankho-chaudhuri"]),
 .pc-strip .mat--chalk,.more-card .mat--chalk{border:0!important;box-shadow:none!important}
 .pc-strip .mat--chalk{border:1px solid var(--rule)!important}
 .more-card .mat--chalk{background:var(--linen)}
