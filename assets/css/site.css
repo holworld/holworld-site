@@ -747,3 +747,8 @@ figure.art>a>.slot-wrap>.slot-img{padding:clamp(14px,2vw,24px);background:#f7f5e
 .avail-dot{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;flex:none}
 .chip--avail[aria-pressed="true"] .avail-dot{background:currentColor}
 @media (max-width:640px){.chip--avail{flex:none}}
+
+/* ---------- photographs of places (not artworks): shown plain, never framed ---------- */
+.place-link{display:block;overflow:hidden;margin-bottom:16px;box-shadow:var(--hang-light)}
+.place-photo{display:block;width:100%;height:auto;transition:transform .8s var(--ease)}
+a.place-link:hover .place-photo,a:hover .place-link .place-photo{transform:scale(1.03)}
