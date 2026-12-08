@@ -451,26 +451,28 @@
   if (cbar) {
     var grid = document.querySelector("[data-c-grid]"), cards = $$(".work-card", grid);
     var sel = cbar.querySelector("[data-c-artist]"), out = cbar.querySelector("[data-c-count]");
-    var empty = document.querySelector("[data-c-empty]"), medium = "all";
+    var empty = document.querySelector("[data-c-empty]"), medium = "all", avail = false, ab = cbar.querySelector("[data-c-avail]");
     function run(push) {
       var a = sel.value, n = 0;
       cards.forEach(function (c) {
-        var on = (!a || c.dataset.artist === a) && (medium === "all" || c.dataset.medium === medium);
+        var on = (!a || c.dataset.artist === a) && (medium === "all" || c.dataset.medium === medium) && (!avail || !c.querySelector(".sold-tag"));
         c.hidden = !on; if (on) n++;
       });
       $$("[data-c-medium]", cbar).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cMedium === medium); });
+      if (ab) ab.setAttribute("aria-pressed", avail);
       out.textContent = n + (n === 1 ? " work" : " works");
       empty.hidden = n > 0;
-      if (push) try { var u = new URL(location.href); u.searchParams.delete("artist"); u.searchParams.delete("kind");
-        if (a) u.searchParams.set("artist", a); if (medium !== "all") u.searchParams.set("kind", medium);
+      if (push) try { var u = new URL(location.href); u.searchParams.delete("artist"); u.searchParams.delete("kind"); u.searchParams.delete("available");
+        if (a) u.searchParams.set("artist", a); if (medium !== "all") u.searchParams.set("kind", medium); if (avail) u.searchParams.set("available", "1");
         history.replaceState(null, "", u); } catch (e) {}
     }
     sel.addEventListener("change", function () { run(true); });
-    cbar.addEventListener("click", function (e) { var b = e.target.closest("[data-c-medium]"); if (!b) return; medium = b.dataset.cMedium; run(true); });
-    document.addEventListener("click", function (e) { if (e.target.closest("[data-c-clear]")) { sel.value = ""; medium = "all"; run(true); } });
+    cbar.addEventListener("click", function (e) { if (e.target.closest("[data-c-avail]")) { avail = !avail; run(true); return; } var b = e.target.closest("[data-c-medium]"); if (!b) return; medium = b.dataset.cMedium; run(true); });
+    document.addEventListener("click", function (e) { if (e.target.closest("[data-c-clear]")) { sel.value = ""; medium = "all"; avail = false; run(true); } });
     try { var q = new URLSearchParams(location.search);
       if (q.get("artist") && sel.querySelector('option[value="' + q.get("artist").replace(/[^a-z-]/g, "") + '"]')) sel.value = q.get("artist");
-      if (q.get("kind") && cbar.querySelector('[data-c-medium="' + q.get("kind").replace(/[^a-z]/g, "") + '"]')) medium = q.get("kind"); } catch (e) {}
+      if (q.get("kind") && cbar.querySelector('[data-c-medium="' + q.get("kind").replace(/[^a-z]/g, "") + '"]')) medium = q.get("kind");
+      if (q.get("available") === "1") avail = true; } catch (e) {}
     run(false);
   }
 })();

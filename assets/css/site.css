@@ -727,3 +727,23 @@ figure.art>a>.slot-wrap>.slot-img{padding:clamp(14px,2vw,24px);background:#f7f5e
 .home-hero__art{flex:0 1 400px;max-width:420px}
 .home-hero__art .label a,.artist-hero .label a{color:var(--brass-lite)}
 @media (max-width:900px){.home-hero__art{max-width:380px}}
+
+/* ---------- sculptures shown to scale: one inch is --u wide, bases sit on a common line ---------- */
+.sc-shelf{--u:min(10.5px,.84vw);display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:space-between;gap:20px;padding-top:24px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.sc-item,.sc-scale{flex:none;display:flex;flex-direction:column;align-items:flex-start;min-width:132px;text-decoration:none;color:inherit}
+.sc-fig{position:relative;display:block;height:calc(var(--h) * var(--u));width:calc(var(--h) * var(--u) / var(--f) * var(--r));min-width:100%;border-bottom:1px solid var(--rule);box-sizing:content-box;padding-bottom:10px;margin-bottom:16px}
+.sc-fig img{position:absolute;left:0;bottom:calc(10px - var(--h) * var(--u) / var(--f) * var(--b));height:calc(var(--h) * var(--u) / var(--f));width:auto;max-width:none;mix-blend-mode:multiply;transform-origin:50% 100%;transition:transform .5s var(--ease)}
+.sc-item:hover .sc-fig img{transform:scale(1.035)}
+.sc-item .label{width:0;min-width:100%}.sc-item .label,.sc-scale .label{min-height:10.2em;font-size:13.5px;line-height:1.45}
+.sc-scale{min-width:0}
+.sc-scale__bar{display:block;width:9px;height:calc(12 * var(--u));border:1px solid var(--muted);border-left:0;border-right:0;position:relative;margin:0 0 27px 4px}
+.sc-scale__bar::before{content:"";position:absolute;left:4px;top:0;bottom:0;border-left:1px solid var(--muted)}
+.sc-hint{display:none}
+@media (max-width:1199px){.sc-shelf{--u:9px;justify-content:flex-start;padding-bottom:12px}.sc-hint{display:block}}
+@media (max-width:640px){.sc-shelf{--u:8px;gap:20px}.sc-item{min-width:124px}.sc-item .label{font-size:13px}}
+
+/* ---------- collection: show only works still available ---------- */
+.chip--avail{display:inline-flex;align-items:center;gap:8px}
+.avail-dot{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.chip--avail[aria-pressed="true"] .avail-dot{background:currentColor}
+@media (max-width:640px){.chip--avail{flex:none}}
