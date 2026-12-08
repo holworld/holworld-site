@@ -618,6 +618,7 @@
     var W = g.clientWidth - 1; if (W < 50) return;
     var cs = getComputedStyle(g), gap = px(cs.columnGap) || 24;
     var H = px(cs.getPropertyValue("--row-h")) || px(cs.getPropertyValue("--hang")) || 240;
+    var lc = g.hasAttribute("data-fill-rows") ? 1.6 : 1.12; // a short grid may stretch its last row flush
     var items = Array.prototype.slice.call(g.children).filter(function (c) { return !c.hidden && c.offsetParent !== null; });
     if (!items.length) return;
     // measure each frame's own border and mat at a trial width
@@ -630,9 +631,9 @@
     for (var j = 1; j <= n; j++) {
       best[j] = Infinity;
       for (var i = j - 1; i >= 0 && j - i <= 12; i--) {
-        var row = info.slice(i, j), h = fit(row), cost, last = j === n, cap = i === 0 ? H * 1.3 : H * 1.12;
+        var row = info.slice(i, j), h = fit(row), cost, last = j === n, cap = i === 0 ? H * 1.3 : H * lc;
         if (h <= 0) break;
-        if (last && h > cap) cost = 0.3 * (1 - width(row, Math.min(H, cap)) / W);
+        if (last && h > cap && lc < 1.5) cost = 0.3 * (1 - width(row, Math.min(H, cap)) / W);
         else if (h > H * 1.6 || h < H * 0.45) cost = 50;
         else cost = Math.pow(Math.log(h / H), 2);
         if (best[i] + cost < best[j]) { best[j] = best[i] + cost; from[j] = i; }
@@ -640,7 +641,7 @@
     }
     var rows = [], k = n;
     while (k > 0) { var a = from[k], r = info.slice(a, k), hh = fit(r);
-      rows.unshift({ items: r, h: (k === n && hh > (a === 0 ? H * 1.3 : H * 1.12)) ? Math.min(H, a === 0 ? H * 1.3 : H) : hh }); k = a; }
+      rows.unshift({ items: r, h: (k === n && hh > (a === 0 ? H * 1.3 : H * lc)) ? Math.min(H, a === 0 ? H * 1.3 : H) : hh }); k = a; }
     rows.forEach(function (rw) { rw.items.forEach(function (x) { x.el.style.width = (x.r * rw.h + x.c).toFixed(2) + "px"; }); });
   }
   grids.forEach(function (g) {
