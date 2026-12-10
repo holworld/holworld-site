@@ -754,3 +754,10 @@ figure.art>a>.slot-wrap>.slot-img{padding:clamp(14px,2vw,24px);background:#f7f5e
 a.place-link:hover .place-photo,a:hover .place-link .place-photo{transform:scale(1.03)}
 .band .slot-wrap.band-photo{max-width:640px}
 .slot-img.place-plain{padding:0!important;border:0!important;background:none!important;box-shadow:0 22px 44px -24px rgba(0,0,0,.85)!important}
+
+/* Visit page: the house nameplate beside the address */
+.house-plate{margin:0}
+.house-plate__board{position:relative;aspect-ratio:4/5;max-width:440px;margin-left:auto;overflow:hidden;box-shadow:var(--frame-shadow)}
+.house-plate .nplate__logo,.house-plate__logo{width:58cqw;height:auto;display:block}
+.house-plate .nplate__rule{margin:9cqw 0 6cqw}
+@media (max-width:900px){.house-plate__board{margin-inline:auto}}
